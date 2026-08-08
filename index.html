@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FurDeco - Mobilă Luxoasă și Minimalistă</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skipLink.text">Sari la conținut</a>
+  <!-- Navbar -->
+  <nav class="navbar" aria-label="Meniu principal" data-i18n-aria="nav.ariaLabel">
+    <div class="navbar-container">
+      <a href="#home" class="logo" onclick="showPage('home')">FurDeco</a>
+      <ul class="nav-menu">
+        <li><a href="#home" class="nav-link" onclick="showPage('home')" data-i18n="nav.home">Acasă</a></li>
+        <li><a href="#produse" class="nav-link" onclick="showPage('produse')" data-i18n="nav.products">Produse</a></li>
+        <li><a href="#despre" class="nav-link" onclick="showPage('despre')" data-i18n="nav.about">Despre Noi</a></li>
+        <li><a href="#contact" class="nav-link" onclick="showPage('contact')" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+      <div class="language-switcher" aria-label="Select language" data-i18n-aria="language.switcherLabel">
+        <button type="button" class="lang-btn active" onclick="setLanguage('ro')">RO</button>
+        <button type="button" class="lang-btn" onclick="setLanguage('en')">EN</button>
+        <button type="button" class="lang-btn" onclick="setLanguage('ru')">RU</button>
+      </div>
+      <button class="cart-icon" type="button" onclick="showPage('cart')" aria-label="Vezi coșul de cumpărături" data-i18n-aria="cart.ariaLabel">
+        <span>🛒</span>
+        <span id="cart-count" class="cart-count">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Pages Container -->
+  <main id="main-content">
+    <div id="pages">
+    <!-- Home Page -->
+    <div id="home" class="page active">
+      <section class="hero">
+        <div class="hero-content">
+          <h1 data-i18n="hero.title">Transformă-ți Spațiul</h1>
+          <p data-i18n="hero.subtitle">Mobilă luxoasă, design minimalist, confort maxim</p>
+          <button class="btn btn-primary" onclick="showPage('produse')" data-i18n="hero.cta">Explorează Colecția</button>
+        </div>
+      </section>
+
+      <section class="features">
+        <div class="feature-card">
+          <h3 data-i18n="features.design">Design Elegant</h3>
+          <p data-i18n="features.designText">Linii curate și minimaliste care transformă orice spațiu</p>
+        </div>
+        <div class="feature-card">
+          <h3 data-i18n="features.quality">Calitate Premium</h3>
+          <p data-i18n="features.qualityText">Materiale fine și finisaje impecabile</p>
+        </div>
+        <div class="feature-card">
+          <h3 data-i18n="features.comfort">Confort Suprem</h3>
+          <p data-i18n="features.comfortText">Ergonomie perfectă pentru relaxare deplină</p>
+        </div>
+      </section>
+
+      <section class="promo">
+        <h2 data-i18n="promo.title">Colecția Specială</h2>
+        <div class="promo-grid">
+          <button type="button" class="promo-item" onclick="showPage('produse'); filterProducts('canapele');">
+            <img src="milano2-1000x807.jpg" alt="Canapea Milano" data-i18n-alt="promo.card.canapele.alt">
+            <h3 data-i18n="promo.card.canapele.title">Canapele</h3>
+            <p data-i18n="promo.card.canapele.desc">Elegante și confortabile</p>
+          </button>
+          <button type="button" class="promo-item" onclick="showPage('produse'); filterProducts('fotolii');">
+            <img src="fotoliu-relaxa.jpg" alt="Fotoliu Relaxa" data-i18n-alt="promo.card.fotolii.alt">
+            <h3 data-i18n="promo.card.fotolii.title">Fotolii</h3>
+            <p data-i18n="promo.card.fotolii.desc">Relax în stil</p>
+          </button>
+          <button type="button" class="promo-item" onclick="showPage('produse'); filterProducts('mese');">
+            <img src="masa-de-cafea.jpg" alt="Masa de Cafea Elegance" data-i18n-alt="promo.card.mese.alt">
+            <h3 data-i18n="promo.card.mese.title">Mese</h3>
+            <p data-i18n="promo.card.mese.desc">Funcționalitate și eleganță</p>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Products Page -->
+    <div id="produse" class="page">
+      <div class="page-header">
+        <h1 data-i18n="products.title">Colecția Noastră</h1>
+        <p data-i18n="products.subtitle">Descoperiți piesa perfectă pentru spațiul dumneavoastră</p>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterProducts('toate')" data-i18n="filters.all">Toate</button>
+        <button class="filter-btn" onclick="filterProducts('canapele')" data-i18n="filters.canapele">Canapele</button>
+        <button class="filter-btn" onclick="filterProducts('fotolii')" data-i18n="filters.fotolii">Fotolii</button>
+        <button class="filter-btn" onclick="filterProducts('mese')" data-i18n="filters.mese">Mese</button>
+      </div>
+
+      <div id="products" class="products-grid"></div>
+    </div>
+
+    <!-- About Page -->
+    <div id="despre" class="page">
+      <div class="page-header">
+        <h1 data-i18n="about.title">Despre FurDeco</h1>
+      </div>
+
+      <section class="about-section">
+        <div class="about-content">
+          <h2 data-i18n="about.storyTitle">Povestea Noastră</h2>
+          <p data-i18n="about.storyText1">
+            FurDeco este o brand dedicată creării de spații care reflectă eleganța și rafinamentul. 
+            Cu peste 15 ani de experiență, ne-am consacrat misiunea de a aduce mobilă de calitate superioară 
+            în casele românilor.
+          </p>
+          <p data-i18n="about.storyText2">
+            Fiecare piesă din colecția noastră este selectată cu grijă, combinând design modern cu confort 
+            inegalabil. Credem că un interior frumos are puterea să transforme viața, iar noi suntem aici 
+            să vă ajutăm să realizați acel spațiu perfect.
+          </p>
+        </div>
+      </section>
+
+      <section class="values">
+        <h2 data-i18n="values.title">Valorile Noastre</h2>
+        <div class="values-grid">
+          <div class="value-card">
+            <h3 data-i18n="values.quality">Calitate</h3>
+            <p data-i18n="values.qualityText">Doar materiale premium și finisaje impecabile</p>
+          </div>
+          <div class="value-card">
+            <h3 data-i18n="values.innovation">Inovație</h3>
+            <p data-i18n="values.innovationText">Design contemporan care rămâne atemporal</p>
+          </div>
+          <div class="value-card">
+            <h3 data-i18n="values.sustainability">Sustenabilitate</h3>
+            <p data-i18n="values.sustainabilityText">Responsabilitate către mediu în fiecare produs</p>
+          </div>
+          <div class="value-card">
+            <h3 data-i18n="values.service">Serviciu</h3>
+            <p data-i18n="values.serviceText">Atenție personalizată la fiecare client</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+      <div class="page-header">
+        <h1 data-i18n="contact.title">Contacte</h1>
+        <p data-i18n="contact.subtitle">Suntem aici pentru a răspunde la toate întrebările dumneavoastră</p>
+      </div>
+
+      <section class="contact-section">
+        <div class="contact-info">
+          <div class="contact-card">
+            <h3 data-i18n="contact.address.title">📍 Adresă</h3>
+            <p data-i18n="contact.address.text">Strada Victoriei, 123<br>București, România</p>
+          </div>
+          <div class="contact-card">
+            <h3 data-i18n="contact.phone.title">📞 Telefon</h3>
+            <p data-i18n="contact.phone.text">+40 21 123 4567<br>+40 733 123 456</p>
+          </div>
+          <div class="contact-card">
+            <h3 data-i18n="contact.email.title">✉️ Email</h3>
+            <p data-i18n="contact.email.text">contact@furdeco.com<br>support@furdeco.com</p>
+          </div>
+          <div class="contact-card">
+            <h3 data-i18n="contact.hours.title">🕐 Program</h3>
+            <p data-i18n="contact.hours.text">Luni - Vineri: 10:00 - 20:00<br>Sâmbătă: 11:00 - 19:00</p>
+          </div>
+        </div>
+
+        <form class="contact-form">
+          <input type="text" placeholder="Numele dumneavoastră" data-i18n-placeholder="contact.form.name" required>
+          <input type="email" placeholder="Email" data-i18n-placeholder="contact.form.email" required>
+          <textarea placeholder="Mesajul dumneavoastră" data-i18n-placeholder="contact.form.message" rows="6" required></textarea>
+          <button type="submit" class="btn btn-primary" data-i18n="contact.form.submit">Trimite Mesaj</button>
+        </form>
+      </section>
+    </div>
+
+    <!-- Cart Page -->
+    <div id="cart" class="page">
+      <div class="page-header">
+        <h1 data-i18n="cart.title">Coșul de Cumpărături</h1>
+      </div>
+
+      <div class="cart-container">
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-summary">
+          <h2 data-i18n="cart.summaryTitle">Rezumat Comanda</h2>
+          <div class="summary-row">
+            <span data-i18n="cart.subtotalLabel">Subtotal:</span>
+            <span id="subtotal">0 lei</span>
+          </div>
+          <div class="summary-row">
+            <span data-i18n="cart.shippingLabel">Transport:</span>
+            <span id="shipping">0 lei</span>
+          </div>
+          <div class="summary-row total">
+            <span data-i18n="cart.totalLabel">Total:</span>
+            <span id="total">0 lei</span>
+          </div>
+          <button class="btn btn-primary" onclick="checkout()" data-i18n="cart.checkout">Plasează Comanda</button>
+          <button class="btn btn-secondary" onclick="showPage('produse')" data-i18n="cart.continue">Continuă Cumpărăturile</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+  <div id="product-modal" class="product-modal" aria-hidden="true">
+    <div class="product-modal-content">
+      <button class="modal-close" onclick="closeProductModal()" aria-label="Închide detaliile produsului" data-i18n-aria="modal.closeAria">×</button>
+      <img id="modal-image" src="" alt="Produs">
+      <div class="modal-info">
+        <p id="modal-category" class="modal-category"></p>
+        <h2 id="modal-title"></h2>
+        <p id="modal-description" class="modal-description"></p>
+        <div class="modal-details">
+          <div><strong data-i18n="modal.details.material">Material:</strong> <span id="modal-material"></span></div>
+          <div><strong data-i18n="modal.details.dimensions">Dimensiuni:</strong> <span id="modal-dimensions"></span></div>
+          <div><strong data-i18n="modal.details.delivery">Livrare:</strong> <span id="modal-delivery"></span></div>
+        </div>
+        <div class="modal-variants">
+          <div class="variant-field">
+            <label for="modal-colors" data-i18n="modal.variants.colorLabel">Culoare</label>
+            <select id="modal-colors" onchange="selectProductColor(this.value)"></select>
+          </div>
+          <div class="variant-field">
+            <label for="modal-sizes" data-i18n="modal.variants.sizeLabel">Mărime</label>
+            <select id="modal-sizes" onchange="selectProductSize(this.value)"></select>
+          </div>
+        </div>
+        <div class="modal-selected">
+          <span data-i18n="modal.selectedColor">Culoare:</span> <strong id="modal-color"></strong>
+          <span data-i18n="modal.selectedSize">Mărime:</span> <strong id="modal-size"></strong>
+        </div>
+        <div class="modal-actions">
+          <p id="modal-price" class="modal-price"></p>
+          <button class="btn btn-primary" onclick="addToCart(currentProductId, currentSelectedColor, currentSelectedSize); closeProductModal();" data-i18n="modal.actions.addToCart">Adaugă în Coș</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4 data-i18n="footer.about">FurDeco</h4>
+        <p data-i18n="footer.tagline">Mobilă luxoasă și minimalistă pentru viața dumneavoastră</p>
+      </div>
+      <div class="footer-section">
+        <h4 data-i18n="footer.links">Link-uri Rapide</h4>
+        <ul>
+          <li><a href="#produse" onclick="showPage('produse')" data-i18n="nav.products">Produse</a></li>
+          <li><a href="#despre" onclick="showPage('despre')" data-i18n="nav.about">Despre Noi</a></li>
+          <li><a href="#contact" onclick="showPage('contact')" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4 data-i18n="footer.follow">Urmărește-ne</h4>
+        <div class="social-links">
+          <a href="#" data-i18n="footer.social.facebook">Facebook</a>
+          <a href="#" data-i18n="footer.social.instagram">Instagram</a>
+          <a href="#" data-i18n="footer.social.linkedin">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p data-i18n="footer.copy">&copy; 2026 FurDeco. Toate drepturile rezervate.</p>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
